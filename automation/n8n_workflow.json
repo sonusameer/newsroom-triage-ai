@@ -1,0 +1,50 @@
+{
+  "name": "NewsRoom Triage Bot — Hourly Refresh",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "minutesInterval": 1 }]
+        }
+      },
+      "name": "Every Hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://your-backend.vercel.app/refresh",
+        "method": "POST",
+        "options": {}
+      },
+      "name": "Trigger Refresh",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "amount": 35,
+        "unit": "seconds"
+      },
+      "name": "Wait 35s",
+      "type": "n8n-nodes-base.wait",
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://your-backend.vercel.app/stories/top",
+        "method": "GET",
+        "options": {}
+      },
+      "name": "Fetch Top Stories",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Every Hour":      { "main": [[{ "node": "Trigger Refresh",   "type": "main", "index": 0 }]] },
+    "Trigger Refresh": { "main": [[{ "node": "Wait 35s",          "type": "main", "index": 0 }]] },
+    "Wait 35s":        { "main": [[{ "node": "Fetch Top Stories", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
