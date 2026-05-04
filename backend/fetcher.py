@@ -1,26 +1,27 @@
 import random
 
 def get_news():
-    # fallback demo data (always works on Render)
-    sample = [
+    stories = [
         {
             "title": "Breaking: AI is transforming media workflows",
-            "summary": "AI tools are reshaping how newsrooms operate in real-time.",
+            "summary": "AI tools are reshaping how newsrooms operate in real time.",
             "link": "https://example.com/ai-news",
-            "score": random.randint(25, 40)
+            "source": "Demo",
+            "score": random.randint(35, 40)
         },
         {
             "title": "Global markets react to economic signals",
             "summary": "Markets are adjusting based on new macroeconomic trends.",
             "link": "https://example.com/markets",
-            "score": random.randint(25, 40)
+            "source": "Demo",
+            "score": random.randint(28, 35)
         },
         {
             "title": "Tech startups raise new funding rounds",
-            "summary": "Early-stage startups continue to attract investment.",
+            "summary": "Early-stage startups continue attracting investor attention.",
             "link": "https://example.com/startups",
-            "score": random.randint(25, 40)
+            "source": "Demo",
+            "score": random.randint(20, 32)
         }
     ]
-
-    return sample
+    return stories
