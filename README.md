@@ -3,7 +3,7 @@
 AI-powered newsroom signal engine that ranks breaking stories in real time.
 
 ## 🚀 Live Demo
-https://newroom-fox.lovable.app
+https://newsroom-triage.lovable.app/
 
 ---
 
