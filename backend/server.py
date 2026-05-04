@@ -15,14 +15,15 @@ app.add_middleware(
 
 @app.get("/")
 def home():
-    return {"message": "Newsroom Triage Bot API is running"}
+    return {"message": "Newsroom Triage API is running"}
 
 @app.get("/stories")
 def stories():
     all_stories = get_news()
 
     for story in all_stories:
-        story["score"] = random.randint(20, 40)
+        if "score" not in story:
+            story["score"] = random.randint(20, 40)
 
     top_stories = sorted(all_stories, key=lambda x: x["score"], reverse=True)[:5]
 
